@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balades Essonne</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; }
+    #map { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    const map = L.map('map').setView([48.6106, 2.3059], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Spots Eva (bleu)
+    const evaIcon = L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/854/854878.png', iconSize: [30, 30] });
+    L.marker([48.3947, 2.1917], {icon: evaIcon}).addTo(map).bindPopup('Domaine départemental de Méréville');
+    L.marker([48.5179, 2.2107], {icon: evaIcon}).addTo(map).bindPopup('Domaine de Chamarande');
+    L.marker([48.5142, 2.2665], {icon: evaIcon}).addTo(map).bindPopup('Parc Broussard (Lardy)');
+    L.marker([48.5886, 2.2446], {icon: evaIcon}).addTo(map).bindPopup('Parc de la Prairie (Arpajon)');
+    L.marker([48.6615, 2.4882], {icon: evaIcon}).addTo(map).bindPopup('Forêt domaniale de Sénart');
+    L.marker([48.7066, 2.0770], {icon: evaIcon}).addTo(map).bindPopup('PNR Haute Vallée de Chevreuse (partie Essonne)');
+
+    // Spots Eva + Spot (vert avec icône chien)
+    const dogIcon = L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/616/616408.png', iconSize: [30, 30] });
+    L.marker([48.4549, 2.4506], {icon: dogIcon}).addTo(map).bindPopup('Domaine de Courances');
+    L.marker([48.5726, 2.4355], {icon: dogIcon}).addTo(map).bindPopup('Parc de Villeroy (Mennecy)');
+    L.marker([48.5640, 2.3310], {icon: dogIcon}).addTo(map).bindPopup('Pop Corn Labyrinthe Essonne');
+    L.marker([48.5909, 2.3223], {icon: dogIcon}).addTo(map).bindPopup('Parc Naturel du Perray');
+    L.marker([48.6217, 2.3997], {icon: dogIcon}).addTo(map).bindPopup('Cirque de l’Essonne');
+    L.marker([48.4795, 2.4301], {icon: dogIcon}).addTo(map).bindPopup('Forêt des Grands Avaux (Champcueil)');
+  </script>
+</body>
+</html>
